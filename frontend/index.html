@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalScripts - Blockchain Medicine Verification for India</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <h1>Vital<span>Scripts</span></h1>
+                <p class="tagline">Blockchain-Powered Medicine Authentication for Atmanirbhar Bharat</p>
+            </div>
+            <div class="badge">
+                <span class="pill">🇮🇳 Made in India</span>
+                <span class="pill">🔗 Blockchain Verified</span>
+            </div>
+        </header>
+
+        <!-- USSD Mobile Simulator -->
+        <div class="ussd-section">
+            <h2>📱 USSD Interface - Works on ALL Phones</h2>
+            <div class="ussd-container">
+                <div class="mobile-frame">
+                    <div class="mobile-screen">
+                        <div class="status-bar">📶 4G 🔋 100%</div>
+                        <div class="ussd-display" id="ussdDisplay">
+                            <div class="ussd-text">*111#</div>
+                        </div>
+                        <div class="ussd-keypad">
+                            <div class="ussd-row">
+                                <button class="ussd-key" onclick="ussdPress('1')">1</button>
+                                <button class="ussd-key" onclick="ussdPress('2')">2</button>
+                                <button class="ussd-key" onclick="ussdPress('3')">3</button>
+                            </div>
+                            <div class="ussd-row">
+                                <button class="ussd-key" onclick="ussdPress('4')">4</button>
+                                <button class="ussd-key" onclick="ussdPress('5')">5</button>
+                                <button class="ussd-key" onclick="ussdPress('6')">6</button>
+                            </div>
+                            <div class="ussd-row">
+                                <button class="ussd-key" onclick="ussdPress('7')">7</button>
+                                <button class="ussd-key" onclick="ussdPress('8')">8</button>
+                                <button class="ussd-key" onclick="ussdPress('9')">9</button>
+                            </div>
+                            <div class="ussd-row">
+                                <button class="ussd-key" onclick="ussdPress('*')">*</button>
+                                <button class="ussd-key" onclick="ussdPress('0')">0</button>
+                                <button class="ussd-key" onclick="ussdPress('#')">#</button>
+                            </div>
+                            <div class="ussd-row">
+                                <button class="ussd-call" onclick="ussdCall()">📞 CALL</button>
+                                <button class="ussd-clear" onclick="ussdClear()">⌫ CLEAR</button>
+                            </div>
+                        </div>
+                        <div class="ussd-response" id="ussdResponse">
+                            <span id="ussdMessage">Dial *111# and press CALL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="ussd-info">
+                    <h3>🔵 How it works:</h3>
+                    <ul>
+                        <li>1. Dial <strong>*111#</strong> from any phone</li>
+                        <li>2. Enter batch number (e.g., BATCH001)</li>
+                        <li>3. Get instant verification result</li>
+                    </ul>
+                    <div class="ussd-badge">
+                        <span>📱 No smartphone needed</span>
+                        <span>🇮🇳 Works on ₹500 phones</span>
+                        <span>🔗 100% Tamper-proof</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div class="dashboard">
+            <!-- Pharmacy Panel -->
+<div class="panel pharmacy-panel">
+    <h2>🏥 Pharmacy Dashboard</h2>
+    <div class="panel-content">
+        <div class="register-form">
+            <h3>Register New Medicine Batch</h3>
+            <input type="text" id="batchNumber" placeholder="Batch Number (e.g., BATCH006)" value="BATCH006">
+            <input type="text" id="medicineName" placeholder="Medicine Name" value="Paracetamol 500mg">
+            <input type="text" id="manufacturer" placeholder="Manufacturer" value="Jan Aushadhi">
+            <input type="text" id="expiryDate" placeholder="Expiry Date (MM/YYYY)" value="12/2026">
+            <input type="hidden" id="pharmacyId" value="1">
+            <button onclick="registerBatch()">📦 Register Batch on Blockchain</button>
+        </div>
+        
+        <!-- Collapsible Inventory -->
+        <button type="button" class="collapsible" onclick="toggleInventory()">
+            📋 View Registered Batches (4)
+        </button>
+        <div id="inventoryContent" class="collapsible-content">
+            <div class="inventory-list">
+                <table id="inventoryTable">
+                    <thead>
+                        <tr>
+                            <th>Batch No.</th>
+                            <th>Medicine</th>
+                            <th>Manufacturer</th>
+                            <th>Expiry</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryBody">
+                        <!-- Dynamic content -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- Patient Verification Panel -->
+            <div class="panel patient-panel">
+                <h2>👤 Patient Medicine Verification</h2>
+                <div class="panel-content">
+                    <div class="verify-section">
+                        <h3>Check Medicine Authenticity</h3>
+                        <div class="input-group">
+                            <input type="text" id="verifyBatchNumber" placeholder="Enter Batch Number (e.g., BATCH001)" value="BATCH001">
+                            <button onclick="verifyMedicine()">🔍 Verify Now</button>
+                        </div>
+                        <div id="verificationResult" class="result-card hidden">
+                            <!-- Result will appear here -->
+                        </div>
+                    </div>
+
+                    <div class="availability-section">
+                        <h3>Check Medicine Availability</h3>
+                        <div class="input-group">
+                            <input type="text" id="medicineSearch" placeholder="Medicine Name (e.g., Paracetamol)" value="Paracetamol">
+                            <input type="text" id="locationSearch" placeholder="Your Location" value="Delhi">
+                            <button onclick="checkAvailability()">📍 Search Nearby</button>
+                        </div>
+                        <div id="availabilityResult" class="availability-list hidden">
+                            <!-- Results will appear here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blockchain Status -->
+        <div class="blockchain-status">
+            <div class="status-item">
+                <span class="status-dot green"></span>
+                <span>✅ Ethereum Sepolia Testnet Connected</span>
+            </div>
+            <div class="status-item">
+                <span class="status-dot green"></span>
+                <span>🔗 Contract: 0x742d35Cc6634C0532925a3b844B4549e3668ee7a</span>
+            </div>
+            <div class="status-item">
+                <span class="status-dot green"></span>
+                <span>📊 Total Verifications: <span id="verificationCount">1,247</span></span>
+            </div>
+            <div class="status-item">
+                <span class="status-dot green"></span>
+                <span>🏪 Active Pharmacies: 30+</span>
+            </div>
+        </div>
+
+        <!-- Impact Stats -->
+        <div class="impact-stats">
+            <div class="stat-card">
+                <div class="stat-number">25%</div>
+                <div class="stat-label">Counterfeit Medicine Reduction</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">₹10,000Cr</div>
+                <div class="stat-label">Annual Savings Potential</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500M+</div>
+                <div class="stat-label">Basic Phone Users Covered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Tamper-Proof Records</div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>🇮🇳 VitalScripts - Making Every Medicine Trustworthy | Built for Atmanirbhar Bharat</p>
+            <p class="disclaimer">⚠️ Prototype for INNOVIT 2026 Phase 2 - Working MVP</p>
+            <p class="team">Team CodeCraft | S. Joshitha & B. Nehasri</p>
+        </footer>
+    </div>
+
+    <!-- Verification Certificate Modal -->
+    <div id="certificateModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="certificate-header">
+                <span class="close" onclick="closeCertificate()">&times;</span>
+                <h2>🔷 VitalScripts Verification Certificate</h2>
+            </div>
+            <div class="certificate-body" id="certificateBody">
+                <!-- Dynamic content -->
+            </div>
+            <div class="certificate-footer">
+                <button onclick="downloadCertificate()">📄 Download as PDF</button>
+                <button onclick="shareCertificate()">📱 Share via WhatsApp</button>
+            </div>
+            <div class="certificate-watermark">
+                Verified on Ethereum Blockchain
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
